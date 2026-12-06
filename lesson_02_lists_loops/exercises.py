@@ -21,7 +21,7 @@ def first_and_last(items):
     first_and_last([1, 2, 3])  -> (1, 3)
     first_and_last(["a"])      -> ("a", "a")
     """
-    pass
+    return (items[0], items[-1])
 
 
 def average(numbers):
@@ -31,7 +31,14 @@ def average(numbers):
     average([1, 2])     -> 1.5
     average([])         -> 0
     """
-    pass
+    arrayLength = len(numbers)
+    if arrayLength == 0:
+        return 0
+    sum = 0
+
+    for num in numbers:
+        sum += num
+    return sum / arrayLength
 
 
 def count_long_words(words, min_length):
@@ -40,7 +47,14 @@ def count_long_words(words, min_length):
     count_long_words(["a", "bob", "alice"], 3)  -> 2
     count_long_words(["hi", "yo"], 5)           -> 0
     """
-    pass
+
+    ans = 0
+    for word in words:
+        if len(word) >= min_length:
+            ans += 1
+        else:
+            continue
+    return ans
 
 
 def evens(numbers):
@@ -49,7 +63,7 @@ def evens(numbers):
     evens([1, 2, 3, 4])  -> [2, 4]
     evens([1, 3])        -> []
     """
-    pass
+    return [num for num in numbers if num % 2 == 0]
 
 
 def add_item(items, item):
@@ -60,7 +74,7 @@ def add_item(items, item):
     add_item([1, 2], 3)  -> [1, 2, 3]
     add_item([], "a")    -> ["a"]
     """
-    pass
+    return [*items, item]
 
 
 def reverse_words(sentence):
@@ -71,7 +85,8 @@ def reverse_words(sentence):
     reverse_words("hello big world")  -> "world big hello"
     reverse_words("one")              -> "one"
     """
-    pass
+
+    return " ".join(sentence.split()[::-1])
 
 
 def running_total(numbers):
@@ -81,7 +96,15 @@ def running_total(numbers):
     running_total([2, -2, 10])   -> [2, 0, 10]
     running_total([])            -> []
     """
-    pass
+    newList = []
+    idx = 1
+    for i in numbers:
+        tempList = numbers[0:idx]
+        arraySum = sum(tempList)
+        newList.append(arraySum)
+        idx += 1
+
+    return newList
 
 
 def numbered(items):
@@ -90,7 +113,7 @@ def numbered(items):
     numbered(["apples", "pears"])  -> ["1. apples", "2. pears"]
     numbered([])                   -> []
     """
-    pass
+    return [f"{index+1}. {item}" for index, item in enumerate(items)]
 
 
 def find_index(items, target):
@@ -102,7 +125,7 @@ def find_index(items, target):
     find_index([5, 7, 5], 5)          -> 0
     find_index(["a", "b"], "z")       -> -1
     """
-    pass
+    return next((i for i, n in enumerate(items) if n == target), -1)
 
 
 def remove_duplicates(items):
@@ -113,7 +136,7 @@ def remove_duplicates(items):
     remove_duplicates([1, 2, 1, 3, 2])  -> [1, 2, 3]
     remove_duplicates(["b", "a", "b"])  -> ["b", "a"]
     """
-    pass
+    return list(dict.fromkeys(items))
 
 
 def collatz_steps(n):
@@ -129,4 +152,14 @@ def collatz_steps(n):
     collatz_steps(2)  -> 1      (2 -> 1)
     collatz_steps(6)  -> 8      (6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1)
     """
-    pass
+    steps = 0
+    value = n
+
+    while value != 1:
+        if value % 2 == 0:
+            value = value // 2
+        else:
+            value = 3 * value + 1
+        steps += 1
+
+    return steps
