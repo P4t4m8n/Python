@@ -22,7 +22,7 @@ python -m unittest -f
 
 1. Values, strings, decisions, functions — [lesson_01_basics](./lesson_01_basics/lesson.md)
 2. Lists, tuples, loops — [lesson_02_lists_loops](./lesson_02_lists_loops/lesson.md)
-3. Dictionaries, sets, comprehensions
+3. Dictionaries, sets, comprehensions — [lesson_03_dictionaries_sets_comprehensions](./lesson_03_dictionaries_sets_comprehensions/lesson.md)
 4. Files, errors and exceptions, modules
 5. Classes, dataclasses, type hints
 6. Virtual environments, pip, pytest
