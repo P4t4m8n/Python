@@ -118,6 +118,23 @@ for letter in "banana":
 `counts.get(letter, 0)` is the count so far, or 0 the first time a letter
 shows up. That is why `get` with a fallback is so useful: no `if` needed.
 
+The same line works when you add an amount instead of 1. Here a list of
+deliveries is added to a copy of the stock, so the original stays as it was:
+
+```python
+stock = {"pen": 5, "book": 2}
+deliveries = [("pen", 10), ("bag", 4)]
+
+new_stock = stock.copy()
+for item, amount in deliveries:
+    new_stock[item] = new_stock.get(item, 0) + amount
+# new_stock is {'pen': 15, 'book': 2, 'bag': 4}
+# stock is still {'pen': 5, 'book': 2}
+```
+
+"pen" was already there, so 10 is added to its 5. "bag" is new, so it starts
+from 0. "book" has no delivery, so it keeps its value.
+
 **Group**: one key per group, the value is a list of what belongs to it.
 
 ```python

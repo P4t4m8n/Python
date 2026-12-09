@@ -20,7 +20,8 @@ def get_score(scores, name):
     get_score({"Ada": 90}, "Ada")    -> 90
     get_score({"Ada": 90}, "Mina")   -> 0
     """
-    pass
+
+    return scores.get(name, 0)
 
 
 def count_words(words):
@@ -31,7 +32,11 @@ def count_words(words):
     count_words(["red", "blue", "red"])  -> {"red": 2, "blue": 1}
     count_words([])                      -> {}
     """
-    pass
+    counts = {}
+    for word in words:
+        counts[word] = counts.get(word, 0) + 1
+
+    return counts
 
 
 def has_common_item(first, second):
@@ -40,7 +45,7 @@ def has_common_item(first, second):
     has_common_item([1, 2], [2, 3])  -> True
     has_common_item(["a"], ["b"])    -> False
     """
-    pass
+    return len(set(first) & set(second)) > 0
 
 
 def unique_sorted(numbers):
@@ -49,7 +54,7 @@ def unique_sorted(numbers):
     unique_sorted([3, 1, 3, 2])  -> [1, 2, 3]
     unique_sorted([])            -> []
     """
-    pass
+    return sorted(set(numbers))
 
 
 def squares(numbers):
@@ -58,7 +63,8 @@ def squares(numbers):
     squares([2, -3, 4])  -> [4, 9, 16]
     squares([])          -> []
     """
-    pass
+
+    return [n**2 for n in numbers]
 
 
 def long_words(words, min_length):
@@ -69,7 +75,7 @@ def long_words(words, min_length):
     long_words(["a", "cat", "python"], 3)  -> ["cat", "python"]
     long_words(["hi", "yo"], 5)            -> []
     """
-    pass
+    return [word for word in words if len(word) >= min_length]
 
 
 def word_lengths(words):
@@ -80,7 +86,7 @@ def word_lengths(words):
     word_lengths(["hi", "python"])  -> {"hi": 2, "python": 6}
     word_lengths([])                -> {}
     """
-    pass
+    return {word: len(word) for word in words}
 
 
 def passing_scores(scores, minimum):
@@ -89,7 +95,7 @@ def passing_scores(scores, minimum):
     passing_scores({"Ada": 90, "Mina": 72}, 80)  -> {"Ada": 90}
     passing_scores({}, 50)                       -> {}
     """
-    pass
+    return {name: score for name, score in scores.items() if score >= minimum}
 
 
 def merge_counts(first, second):
@@ -100,7 +106,12 @@ def merge_counts(first, second):
     merge_counts({"red": 2}, {"red": 1, "blue": 3})
         -> {"red": 3, "blue": 3}
     """
-    pass
+    new_first = first.copy()
+
+    for item, num in second.items():
+        new_first[item] = new_first.get(item, 0) + num
+
+    return new_first
 
 
 def group_by_length(words):
@@ -110,4 +121,12 @@ def group_by_length(words):
         -> {1: ["a"], 2: ["to", "be"], 3: ["cat"]}
     group_by_length([])  -> {}
     """
-    pass
+
+    groups = {}
+
+    for word in words:
+        length = len(word)
+        if length not in groups:
+            groups[length] = []  # first time: start an empty list
+        groups[length].append(word)
+    return groups
