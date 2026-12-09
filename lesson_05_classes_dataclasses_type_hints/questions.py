@@ -20,7 +20,7 @@ answer, then run the tests.
 #     result = a.add(2)
 
 # q1. What is a.value?
-q1 = 3
+q1 = 5
 # q2. What is b.value?
 q2 = 0
 # q3. What is result?
@@ -63,7 +63,7 @@ q8 = False
 #     first.items.append("pen")
 
 # q9. What is first.items?
-q9 = []
+q9 = ["pen"]
 # q10. What is second.items?
 q10 = []
 

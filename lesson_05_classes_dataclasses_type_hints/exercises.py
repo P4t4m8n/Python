@@ -29,18 +29,20 @@ class Greeter:
 class Counter:
     """A counter with its own value."""
 
+    value: int
+
     def __init__(self, start=0):
         """Set the instance's `value` to start."""
-        self.start = start
+        self.value = start
 
     def add(self, amount):
         """Add amount to value and return the new value."""
-        self.start += amount
-        return self.start
+        self.value += amount
+        return self.value
 
     def reset(self):
         """Set value to 0. Return None."""
-        self.start = 0
+        self.value = 0
         return None
 
 
@@ -60,7 +62,7 @@ class BankAccount:
         if amount < 0 or amount > self.balance:
             raise ValueError
 
-        self.balance += amount
+        self.balance -= amount
         return self.balance
 
 
@@ -119,7 +121,7 @@ def order_total(lines: list[OrderLine]) -> int:
     return total
 
 
-def double_all(numbers):
+def double_all(numbers:list[int]) -> list[int]:
     """Return a new list with every number doubled, in the same order.
 
     Add type hints: numbers is a list of integers; the return is also a list
@@ -128,7 +130,7 @@ def double_all(numbers):
     double_all([1, -2, 3]) -> [2, -4, 6]
     double_all([]) -> []
     """
-    double_numbers = []
+    double_numbers: list[int] = []
 
     for num in numbers:
         double_numbers.append(num * 2)
