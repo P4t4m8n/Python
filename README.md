@@ -24,7 +24,7 @@ python -m unittest -f
 2. Lists, tuples, loops — [lesson_02_lists_loops](./lesson_02_lists_loops/lesson.md)
 3. Dictionaries, sets, comprehensions — [lesson_03_dictionaries_sets_comprehensions](./lesson_03_dictionaries_sets_comprehensions/lesson.md)
 4. Files, errors and exceptions, modules — [lesson_04_files_errors_modules](./lesson_04_files_errors_modules/lesson.md)
-5. Classes, dataclasses, type hints
+5. Classes, dataclasses, type hints — [lesson_05_classes_dataclasses_type_hints](./lesson_05_classes_dataclasses_type_hints/lesson.md)
 6. Virtual environments, pip, pytest
 
 **Full-stack**
